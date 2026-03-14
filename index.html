@@ -1,0 +1,566 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stripe Style Website</title>
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f6f9fc;
+color:#0a2540;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+position:fixed;
+top:0;
+width:100%;
+z-index:10;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li{
+cursor:pointer;
+}
+
+.buttons button{
+padding:10px 16px;
+border-radius:6px;
+border:none;
+margin-left:10px;
+cursor:pointer;
+}
+
+.signin{
+background:white;
+border:1px solid #ccc;
+}
+
+.contact{
+background:#635bff;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:140px 80px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-text{
+max-width:600px;
+z-index:2;
+}
+
+.hero-text h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:20px;
+line-height:1.6;
+color:#425466;
+}
+
+.hero-text button{
+margin-top:30px;
+padding:14px 26px;
+background:#635bff;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+/* GRADIENT BLOBS */
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(80px);
+opacity:0.7;
+animation:move 15s infinite alternate;
+}
+
+.blob1{
+width:450px;
+height:450px;
+background:#ff7a18;
+top:100px;
+right:50px;
+}
+
+.blob2{
+width:400px;
+height:400px;
+background:#7928ca;
+bottom:80px;
+right:300px;
+animation-duration:18s;
+}
+
+.blob3{
+width:350px;
+height:350px;
+background:#ff0080;
+top:300px;
+right:-100px;
+animation-duration:20s;
+}
+
+@keyframes move{
+0%{transform:translate(0,0);}
+100%{transform:translate(-100px,-60px);}
+}
+
+/* FLOATING CARDS */
+
+.cards{
+position:absolute;
+right:200px;
+top:200px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+animation:float 4s ease-in-out infinite;
+}
+
+.card:nth-child(2){animation-delay:1s;}
+.card:nth-child(3){animation-delay:2s;}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* MOVING LOGOS */
+
+.logo-section{
+background:white;
+padding:60px 0;
+overflow:hidden;
+}
+
+.logo-slider{
+display:flex;
+width:200%;
+animation:scroll 25s linear infinite;
+}
+
+.logo-track{
+display:flex;
+gap:80px;
+padding-left:80px;
+}
+
+.logo-track img{
+height:40px;
+opacity:0.7;
+}
+
+@keyframes scroll{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* IMAGE SLIDER */
+
+.image-slider{
+padding:100px 0;
+text-align:center;
+background:white;
+overflow:hidden;
+}
+
+.slider-track{
+display:flex;
+gap:40px;
+width:200%;
+animation:slideImages 30s linear infinite;
+}
+
+.slider-track img{
+width:300px;
+border-radius:10px;
+}
+
+@keyframes slideImages{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* PRODUCTS */
+
+.products{
+padding:120px 80px;
+text-align:center;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+margin-top:40px;
+}
+
+.product{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:120px 80px;
+gap:50px;
+}
+
+.dashboard-img{
+width:450px;
+border-radius:10px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+padding:120px 80px;
+background:#f6f9fc;
+text-align:center;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+margin-top:40px;
+}
+
+.testimonial{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.testimonial img{
+width:70px;
+height:70px;
+border-radius:50%;
+margin-bottom:15px;
+}
+
+/* FEATURES */
+
+.features{
+padding:120px 80px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.feature{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+opacity:0;
+transform:translateY(40px);
+transition:0.5s;
+}
+
+/* FOOTER */
+
+footer{
+background:#0a2540;
+color:white;
+padding:60px 80px;
+text-align:center;
+}
+
+footer p{
+color:#aab7c4;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">stripe</div>
+
+<nav>
+<ul>
+<li>Products</li>
+<li>Solutions</li>
+<li>Developers</li>
+<li>Resources</li>
+<li>Pricing</li>
+</ul>
+</nav>
+
+<div class="buttons">
+<button class="signin">Sign in</button>
+<button class="contact">Contact sales</button>
+</div>
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+<h1>Financial infrastructure to grow your revenue.</h1>
+
+<p>
+Accept payments, offer financial services and implement custom revenue models —
+from your first transaction to your billionth.
+</p>
+
+<button>Start now</button>
+</div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="cards">
+<div class="card">💳 Payment received</div>
+<div class="card">📊 Revenue analytics</div>
+<div class="card">🌍 Global payments</div>
+</div>
+
+</section>
+
+<section class="logo-section">
+
+<div class="logo-slider">
+
+<div class="logo-track">
+<img src="https://picsum.photos/120/40?1">
+<img src="https://picsum.photos/120/40?2">
+<img src="https://picsum.photos/120/40?3">
+<img src="https://picsum.photos/120/40?4">
+<img src="https://picsum.photos/120/40?5">
+</div>
+
+<div class="logo-track">
+<img src="https://picsum.photos/120/40?6">
+<img src="https://picsum.photos/120/40?7">
+<img src="https://picsum.photos/120/40?8">
+<img src="https://picsum.photos/120/40?9">
+<img src="https://picsum.photos/120/40?10">
+</div>
+
+</div>
+
+</section>
+
+<section class="image-slider">
+
+<h2>Businesses using Stripe</h2>
+
+<div class="slider-track">
+
+<img src="https://picsum.photos/300/200?11">
+<img src="https://picsum.photos/300/200?12">
+<img src="https://picsum.photos/300/200?13">
+<img src="https://picsum.photos/300/200?14">
+<img src="https://picsum.photos/300/200?15">
+
+<img src="https://picsum.photos/300/200?16">
+<img src="https://picsum.photos/300/200?17">
+<img src="https://picsum.photos/300/200?18">
+<img src="https://picsum.photos/300/200?19">
+<img src="https://picsum.photos/300/200?20">
+
+</div>
+
+</section>
+
+<section class="products">
+
+<h2>Products built for modern companies</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://picsum.photos/400/250?21">
+<h3>Payments</h3>
+<p>Accept payments worldwide with a single integration.</p>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/400/250?22">
+<h3>Billing</h3>
+<p>Automate subscriptions and recurring revenue.</p>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/400/250?23">
+<h3>Analytics</h3>
+<p>Get insights into your revenue and customers.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="dashboard">
+
+<div>
+<h2>Manage your entire business in one dashboard</h2>
+<p>Stripe provides powerful tools for payments, subscriptions, analytics and fraud protection.</p>
+</div>
+
+<img class="dashboard-img" src="https://picsum.photos/600/350?24">
+
+</section>
+
+<section class="testimonials">
+
+<h2>Trusted by companies worldwide</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<p>"Stripe helped us scale our business globally."</p>
+<h4>Sarah Johnson</h4>
+</div>
+
+<div class="testimonial">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<p>"The best payment infrastructure for startups."</p>
+<h4>David Lee</h4>
+</div>
+
+<div class="testimonial">
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+<p>"Simple integration and powerful APIs."</p>
+<h4>Emily Clark</h4>
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Powerful tools for modern businesses</h2>
+
+<div class="grid">
+
+<div class="feature">
+<h3>Online Payments</h3>
+<p>Accept payments from customers worldwide.</p>
+</div>
+
+<div class="feature">
+<h3>Subscriptions</h3>
+<p>Automate recurring billing easily.</p>
+</div>
+
+<div class="feature">
+<h3>Fraud Protection</h3>
+<p>AI systems protect your transactions.</p>
+</div>
+
+<div class="feature">
+<h3>Global Reach</h3>
+<p>Operate across multiple currencies.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<h3>Stripe Clone</h3>
+<p>Animated website built using HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+
+window.addEventListener("scroll",function(){
+
+let boxes=document.querySelectorAll(".feature");
+
+boxes.forEach(box=>{
+
+let position=box.getBoundingClientRect().top;
+let screen=window.innerHeight;
+
+if(position<screen-100){
+box.style.opacity=1;
+box.style.transform="translateY(0)";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
+```
